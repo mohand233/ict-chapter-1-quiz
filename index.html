@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 Self-Test</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:#080e1b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:640px;padding:10px}
+button{font-family:inherit}
+
+/* Dark Revision-Hub style app */
+.qz-app { background: #0d1526; color: #e9eef7; border-radius: 24px; padding: 18px 16px 22px; font: inherit; }
+.qz-brand { display: flex; align-items: center; gap: 12px; padding: 4px 2px 14px; }
+.qz-logo { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+.qz-bname { font-size: 19px; font-weight: 800; color: #f2f6fc; }
+.qz-bsub { font-size: 12.5px; color: #8fa0b8; margin-top: 2px; }
+
+.qz-panel { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+.qz-examrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qz-pill { background: #0b3d2e; color: #34d399; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 20px; border: 1px solid #14532d; }
+.qz-qcount { color: #e9eef7; font-weight: 600; font-size: 15px; }
+.qz-toolsrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.qz-timer { display: inline-flex; align-items: center; gap: 7px; background: #3a2a10; color: #fbbf24; border: 1px solid #6b4d16; font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.qz-iconbtn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.qz-iconbtn:active { background: #243352; }
+.qz-marked { background: #3a2a10; border-color: #6b4d16; }
+
+.qz-track { height: 8px; background: #1b2745; border-radius: 6px; overflow: hidden; margin: 4px 0 14px; }
+.qz-track span { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #2dd4bf); border-radius: 6px; transition: width .3s; }
+.qz-trackhero { background: rgba(255,255,255,.18); }
+
+.qz-qcard { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 16px 14px; scroll-margin-top: 12px; }
+.qz-qlabelrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qz-qlabel { font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #7d8ca6; font-weight: 700; }
+.qz-qid { font-size: 12px; font-weight: 700; color: #9db4d8; background: #1b2745; border: 1px solid #2c3d5f; padding: 3px 10px; border-radius: 10px; }
+.qz-stem { font-size: 19px; font-weight: 700; line-height: 1.5; color: #f2f6fc; margin: 2px 0 14px; white-space: pre-line; overflow-wrap: anywhere; }
+
+.qz-opts { display: flex; flex-direction: column; gap: 10px; }
+.qz-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; text-align: start; padding: 10px 14px; border: 1.5px solid #2c3d5f; border-radius: 14px; background: #1b2745; color: #e9eef7; font: inherit; font-size: 16px; cursor: pointer; }
+.qz-tag { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #0d1526; border: 1px solid #2c3d5f; color: #9db4d8; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.qz-otxt { flex: 1; overflow-wrap: anywhere; line-height: 1.45; }
+.qz-radio { flex: none; width: 22px; height: 22px; border: 2px solid #3a4d75; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
+.qz-sq + .qz-otxt + .qz-radio, .qz-opt .qz-radio { }
+.qz-picked { border-color: #10b981; background: #123527; }
+.qz-picked .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-picked .qz-radio { border-color: #10b981; background: #10b981; }
+.qz-picked .qz-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #04261a; }
+.qz-right { border-color: #10b981; background: #123527; }
+.qz-right .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-right .qz-radio { border-color: #10b981; background: #10b981; color: #04261a; }
+.qz-wrong { border-color: #ef4444; background: #3a1720; }
+.qz-wrong .qz-tag { background: #ef4444; border-color: #ef4444; color: #fff; }
+.qz-wrong .qz-radio { border-color: #ef4444; background: #ef4444; color: #fff; }
+
+.qz-items { display: flex; flex-direction: column; gap: 12px; }
+.qz-item { border-top: 1px dashed #2c3d5f; padding-top: 12px; }
+.qz-item:first-child { border-top: 0; padding-top: 0; }
+.qz-itxt { margin-bottom: 8px; overflow-wrap: anywhere; line-height: 1.5; color: #dbe4f2; }
+.qz-ilb { margin-inline-end: 8px; color: #7d8ca6; }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-chip { min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #e9eef7; font: inherit; font-size: 15px; cursor: pointer; }
+.qz-chip.qz-picked { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-right { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-wrong { border-color: #ef4444; background: #3a1720; font-weight: 700; }
+.qz-fix { margin-top: 6px; font-size: 13px; color: #34d399; font-weight: 600; }
+
+.qz-expl { margin-top: 14px; border-top: 1px solid #243352; padding-top: 12px; }
+.qz-res { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.qz-resok { color: #34d399; }
+.qz-resbad { color: #f87171; }
+.qz-ans { margin-bottom: 10px; overflow-wrap: anywhere; color: #e9eef7; }
+.qz-ar { background: #1b2745; border-inline-start: 4px solid #10b981; border-radius: 10px; padding: 10px 12px; line-height: 1.9; color: #dbe4f2; text-align: start; }
+
+.qz-navrow { display: flex; gap: 10px; margin-top: 16px; }
+.qz-prev { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid #2c3d5f; background: #16203a; color: #8fa0b8; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.qz-prev:disabled { opacity: .35; cursor: default; }
+.qz-next { flex: 1.4; min-height: 52px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #10b981, #0d9488); color: #04261a; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qz-next:disabled { opacity: .35; cursor: default; }
+.qz-wide { width: 100%; flex: none; }
+.qz-hint { text-align: center; font-size: 13px; color: #7d8ca6; margin-top: 10px; }
+
+.qz-overlay { position: fixed; inset: 0; background: rgba(4, 8, 18, .72); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.qz-sheet { background: #16203a; border: 1px solid #243352; border-radius: 20px 20px 0 0; width: 100%; max-width: 640px; max-height: 78%; overflow: auto; padding: 16px; }
+.qz-sheethead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 16px; }
+.qz-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #8fa0b8; margin-bottom: 12px; }
+.qz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.qz-lg { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: #1b2745; border: 1px solid #2c3d5f; }
+.qz-lgdone { background: #10b981; border-color: #10b981; }
+.qz-lgmark { background: #fbbf24; border-color: #fbbf24; }
+.qz-lgcur { background: transparent; border-color: #2dd4bf; box-shadow: 0 0 0 2px #2dd4bf44; }
+.qz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.qz-gcell { min-height: 46px; border-radius: 12px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.qz-gdone { background: #123527; border-color: #10b981; color: #34d399; }
+.qz-gmark { box-shadow: inset 0 -4px 0 #fbbf24; }
+.qz-gcur { border-color: #2dd4bf; color: #2dd4bf; }
+
+.qz-hero { background: linear-gradient(135deg, #10b981, #0d9488); color: #fff; border-radius: 20px; padding: 26px 18px; text-align: center; margin: 4px 0 16px; }
+.qz-hemoji { font-size: 50px; line-height: 1.1; }
+.qz-hscore { font-size: 52px; font-weight: 800; margin: 8px 0 12px; }
+.qz-hmsg { font-size: 15.5px; font-weight: 600; margin-top: 12px; }
+.qz-htime { font-size: 13.5px; opacity: .92; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.qz-wl { background: #3a1720; border: 1.5px solid #ef4444; border-radius: 16px; padding: 14px; margin-bottom: 8px; }
+.qz-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.qz-jump { min-height: 44px; padding: 6px 12px; border: 1px solid #ef4444; background: #1b2745; color: #fca5a5; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.qz-sechd { font-size: 20px; font-weight: 800; margin: 18px 0 4px; color: #f2f6fc; }
+.qz-secname { color: #34d399; font-weight: 700; font-size: 12.5px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .8px; }
+.qz-how { font-size: 14.5px; line-height: 1.8; color: #b7c3d8; margin: 10px 0; }
+.qz-arhow { color: #9db4d8; }
+.qz-foot { margin-top: 18px; }
+
+@media (min-width: 768px) {
+    .qz-app { padding: 24px 26px 28px; }
+    .qz-stem { font-size: 21px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QUESTIONS = 
+[
+ {
+  "id": "1-1 W1",
+  "sec": "Lesson 1-1 · Warm Up",
+  "kind": "match",
+  "stem": "Is each item 1) Data, 2) Information or 3) Knowledge?",
+  "choices": [
+   "Data",
+   "Information",
+   "Knowledge"
+  ],
+  "items": [
+   {
+    "label": "a",
+    "text": "Temperature and humidity values",
+    "answer": "Data"
+   },
+   {
+    "label": "b",
+    "text": "Analysis of temperature and humidity over 10 years",
+    "answer": "Information"
+   },
+   {
+    "label": "c",
+    "text": "A weather forecast",
+    "answer": "Knowledge"
+   }
+  ],
+  "explain": "الـ Data هي القيم الخام (درجة الحرارة والرطوبة). لما نحللها على 10 سنين بتبقى Information. والتوقع (forecast) بنستخدمه عشان نحل مشكلة فهو Knowledge."
+ },
+ {
+  "id": "1-1 W2",
+  "sec": "Lesson 1-1 · Warm Up",
+  "kind": "mc",
+  "stem": "Which one is NOT a characteristic of information?",
+  "options": [
+   "It has a form, just like an object",
+   "Its meaning and value change depending on the recipient",
+   "Persistence",
+   "Propagation"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "المعلومة (Information) ملهاش شكل مادي زي الأشياء. الباقي خصائص صح: قيمتها بتتغير حسب اللي بيستقبلها، والاستمرارية (Persistence)، والانتشار (Propagation).",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 W3",
+  "sec": "Lesson 1-1 · Warm Up",
+  "kind": "match",
+  "stem": "Match each example to a characteristic of information.",
+  "choices": [
+   "Persistence",
+   "Reproducibility",
+   "Propagation"
+  ],
+  "items": [
+   {
+    "label": "a",
+    "text": "You may not copy a music CD you bought to give to friends",
+    "answer": "Reproducibility"
+   },
+   {
+    "label": "b",
+    "text": "Emails can be sent overseas instantly",
+    "answer": "Propagation"
+   },
+   {
+    "label": "c",
+    "text": "Rumors about people can stay around indefinitely",
+    "answer": "Persistence"
+   }
+  ],
+  "explain": "a) منع نسخ الأسطوانة = Reproducibility (قابلية النسخ). b) الإيميل بيوصل بره فورًا = Propagation (الانتشار). c) الإشاعة مبتتمسحش = Persistence (الاستمرارية)."
+ },
+ {
+  "id": "1-1 W4",
+  "sec": "Lesson 1-1 · Warm Up",
+  "kind": "match",
+  "stem": "Classify each item as Expression, Transmission or Recording media.",
+  "choices": [
+   "Expression media",
+   "Transmission media",
+   "Recording media"
+  ],
+  "items": [
+   {
+    "label": "a",
+    "text": "Television",
+    "answer": "Transmission media"
+   },
+   {
+    "label": "b",
+    "text": "Cloud storage",
+    "answer": "Recording media"
+   },
+   {
+    "label": "c",
+    "text": "Photograph",
+    "answer": "Expression media"
+   },
+   {
+    "label": "d",
+    "text": "Internet",
+    "answer": "Transmission media"
+   },
+   {
+    "label": "e",
+    "text": "Text character",
+    "answer": "Expression media"
+   },
+   {
+    "label": "f",
+    "text": "Book",
+    "answer": "Transmission media"
+   }
+  ],
+  "explain": "Expression = المحتوى نفسه (صورة، نص). Transmission = اللي بينقل المعلومة (تلفزيون، إنترنت، كتاب). Recording = اللي بيخزّن (كلاود، فلاشة، DVD)."
+ },
+ {
+  "id": "1-1 W5",
+  "sec": "Lesson 1-1 · Warm Up",
+  "kind": "mc",
+  "stem": "What is the term for the ability to accurately interpret the information obtained from media?",
+  "options": [
+   "Media literacy",
+   "Information ethics",
+   "Cross-checking",
+   "Persistence"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Media literacy (الوعي الإعلامي) = القدرة على فهم الميديا وتفسير المعلومات اللي منها بشكل صحيح.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 T1",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "mc",
+  "stem": "What is the term for facts represented using numbers, characters or symbols?",
+  "options": [
+   "Data",
+   "Information",
+   "Knowledge",
+   "Media"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Data = حقائق متمثلة في أرقام أو حروف أو رموز. لسه من غير معنى أو تحليل.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 T2",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "match",
+  "stem": "Is each item 1) Data, 2) Information or 3) Knowledge? (Context: a mock exam.)",
+  "choices": [
+   "Data",
+   "Information",
+   "Knowledge"
+  ],
+  "items": [
+   {
+    "label": "a",
+    "text": "The results on a mock exam",
+    "answer": "Data"
+   },
+   {
+    "label": "b",
+    "text": "Analysis results used to apply for the desired school",
+    "answer": "Information"
+   },
+   {
+    "label": "c",
+    "text": "The scores on a mock exam",
+    "answer": "Data"
+   }
+  ],
+  "explain": "نتايج الامتحان ودرجاته أرقام خام فهي Data. تحليل النتايج عشان تختار المدرسة المناسبة بقى Information. (الأرقام لوحدها Data.)"
+ },
+ {
+  "id": "1-1 T3",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "mc",
+  "stem": "Choose the correct statement about information.",
+  "options": [
+   "Information lacks reproducibility",
+   "Its value does not change with the recipient",
+   "It has a form like an object",
+   "Information that has spread cannot easily be deleted"
+  ],
+  "answer": "D",
+  "letters": true,
+  "explain": "المعلومة اللي انتشرت صعب تتمسح (Persistence). ملهاش شكل، وقيمتها بتتغير حسب المستقبِل، وبتتنسخ بسهولة.",
+  "answerIndex": 3
+ },
+ {
+  "id": "1-1 T4",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "match",
+  "stem": "Match each situation to a characteristic of information.",
+  "choices": [
+   "Persistence",
+   "Reproducibility",
+   "Propagation"
+  ],
+  "items": [
+   {
+    "label": "1",
+    "text": "Copying commercial music or movies in large quantities without degrading them",
+    "answer": "Reproducibility"
+   },
+   {
+    "label": "2",
+    "text": "Rumors about people never disappear completely",
+    "answer": "Persistence"
+   },
+   {
+    "label": "3",
+    "text": "Information on the internet spreads widely in a short time",
+    "answer": "Propagation"
+   }
+  ],
+  "explain": "1) نسخ كميات كبيرة من غير ما الجودة تقل = Reproducibility. 2) الإشاعات مبتختفيش خالص = Persistence. 3) الانتشار على الإنترنت في وقت قصير = Propagation."
+ },
+ {
+  "id": "1-1 T5",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "mc",
+  "stem": "What is the term for information you get from your own experience, or from investigations and experiments you carried out yourself?",
+  "options": [
+   "Primary information",
+   "Secondary information",
+   "Disinformation",
+   "Knowledge"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Primary information = معلومات جبتها بنفسك (تجربة، بحث، استبيان). اللي بتاخده من طرف تالت اسمه Secondary.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 T6",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "mc",
+  "stem": "What is the term for the means used to convey information to people?",
+  "options": [
+   "Media",
+   "Data",
+   "Geotag",
+   "Privacy"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Media = الوسيلة اللي بتوصّل المعلومة للناس.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 T7",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "match",
+  "stem": "Classify each item as Expression, Transmission or Recording media.",
+  "choices": [
+   "Expression media",
+   "Transmission media",
+   "Recording media"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "USB drive",
+    "answer": "Recording media"
+   },
+   {
+    "label": "B",
+    "text": "Radio",
+    "answer": "Transmission media"
+   },
+   {
+    "label": "C",
+    "text": "Telephone",
+    "answer": "Transmission media"
+   },
+   {
+    "label": "D",
+    "text": "DVD",
+    "answer": "Recording media"
+   },
+   {
+    "label": "E",
+    "text": "Video",
+    "answer": "Expression media"
+   },
+   {
+    "label": "F",
+    "text": "Audio",
+    "answer": "Expression media"
+   }
+  ],
+  "explain": "فلاشة وDVD = Recording (تخزين). راديو وتليفون = Transmission (نقل). فيديو وصوت = Expression (تعبير)."
+ },
+ {
+  "id": "1-1 T8",
+  "sec": "Lesson 1-1 · Try",
+  "kind": "mc",
+  "stem": "Which is the best explanation of media literacy?",
+  "options": [
+   "Accepting information from the media without question",
+   "Understanding the meaning and characteristics of media and interpreting information accurately",
+   "Capturing content so it can be distributed",
+   "Editing information to suit the sender"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "Media literacy = تفهم الميديا وتفسّر المعلومات بشكل صحيح. مش معناها تصدق كل حاجة من غير تفكير.",
+  "answerIndex": 1
+ },
+ {
+  "id": "1-1 E1a",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "mc",
+  "stem": "Passage: We get (a) such as weather forecasts from newspapers and TV. Forecasts organize (b) such as weather conditions and pressure patterns and add meaning. This can be generalized to build up (c), such as \"it often rains in May and June\".\n\nWhich fits blank (a)?",
+  "options": [
+   "Temperature graph",
+   "Temperature",
+   "Analysis results of the lowest temperatures over the past 20 years"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "الـ (a) بنحصل عليه من الجرايد والتلفزيون، يعني معلومات جاهزة زي رسم درجات الحرارة (Temperature graph).",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-1 E1b",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "mc",
+  "stem": "(Same passage.) Which fits blank (b)?",
+  "options": [
+   "Temperature graph",
+   "Temperature",
+   "Analysis results of the lowest temperatures over the past 20 years"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "الـ (b) هو الشيء اللي التوقع بينظّمه: درجة الحرارة نفسها (Temperature) = Data خام.",
+  "answerIndex": 1
+ },
+ {
+  "id": "1-1 E1c",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "mc",
+  "stem": "(Same passage.) Which fits blank (c)?",
+  "options": [
+   "Temperature graph",
+   "Temperature",
+   "Analysis results of the lowest temperatures over the past 20 years"
+  ],
+  "answer": "C",
+  "letters": true,
+  "explain": "الـ (c) هو التعميم بعد التحليل: نتايج تحليل أقل درجات حرارة في 20 سنة = Knowledge.",
+  "answerIndex": 2
+ },
+ {
+  "id": "1-1 E2",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "match",
+  "stem": "Match each situation to a characteristic of information.",
+  "choices": [
+   "Persistence",
+   "Reproducibility",
+   "Propagation"
+  ],
+  "items": [
+   {
+    "label": "1",
+    "text": "False information once posted can persist indefinitely",
+    "answer": "Persistence"
+   },
+   {
+    "label": "2",
+    "text": "Not only mass media: individuals can spread large amounts of information worldwide",
+    "answer": "Propagation"
+   },
+   {
+    "label": "3",
+    "text": "A person copied a commercial CD and gave it to friends",
+    "answer": "Reproducibility"
+   }
+  ],
+  "explain": "1) المعلومة الغلط اللي اتنشرت ممكن تفضل = Persistence. 2) أي فرد ينشر لكل العالم = Propagation. 3) نسخ أسطوانة وإهدائها = Reproducibility."
+ },
+ {
+  "id": "1-1 E3",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "1",
+    "text": "Primary information is information from a survey you conducted yourself",
+    "answer": "True (○)"
+   },
+   {
+    "label": "2",
+    "text": "Statistics published on a statistics bureau website are primary information",
+    "answer": "False (×)"
+   },
+   {
+    "label": "3",
+    "text": "Information you found on a website is primary information",
+    "answer": "False (×)"
+   },
+   {
+    "label": "4",
+    "text": "Information obtained through a third party is secondary information",
+    "answer": "True (○)"
+   }
+  ],
+  "explain": "Primary = معلومات انت جمعتها بنفسك، فاستبيانك الشخصي Primary (1 ○). إحصائيات موقع جهة رسمية (2 ×) ومعلومة لقيتها على موقع (3 ×) جاية من طرف تالت، يعني Secondary. وأي معلومة عن طريق طرف تالت Secondary (4 ○)."
+ },
+ {
+  "id": "1-1 E4",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "multi",
+  "stem": "Choose ALL the propagation (transmission) media.",
+  "options": [
+   "Internet",
+   "Text character",
+   "USB drive",
+   "Audio",
+   "Radio",
+   "Book"
+  ],
+  "answer": [
+   "A",
+   "E",
+   "F"
+  ],
+  "explain": "Transmission media بتنقل المعلومة: Internet وRadio وBook. أما Text character وAudio فهما Expression، وUSB drive هو Recording.",
+  "answerIdx": [
+   0,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "1-1 E5",
+  "sec": "Lesson 1-1 · Exercise",
+  "kind": "mc",
+  "stem": "What is the term for the ability to understand the meaning and characteristics of media and to interpret information accurately?",
+  "options": [
+   "Media literacy",
+   "Information ethics",
+   "Cybercrime",
+   "Primary information"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Media literacy (الوعي الإعلامي) = فهم الميديا وتفسير معلوماتها بدقة.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-2 W1",
+  "sec": "Lesson 1-2 · Warm Up",
+  "kind": "mc",
+  "stem": "What is the term for the basic concepts and attitudes needed to act appropriately in the information society?",
+  "options": [
+   "Information ethics",
+   "Media literacy",
+   "Cross-checking",
+   "Reproducibility"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Information ethics (أخلاقيات المعلومات) = المفاهيم والسلوك الصح في مجتمع المعلومات، حتى لو مفيش قانون بيمنع.",
+  "answerIndex": 0
+ },
+ {
+  "id": "1-2 W2",
+  "sec": "Lesson 1-2 · Warm Up",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "Social media is nothing more than a dangerous tool",
+    "answer": "False (×)"
+   },
+   {
+    "label": "B",
+    "text": "Your home address could be identified from the geotag in a photo",
+    "answer": "True (○)"
+   },
+   {
+    "label": "C",
+    "text": "On an anonymous board you can write whatever you want",
+    "answer": "False (×)"
+   },
+   {
+    "label": "D",
+    "text": "Remember real people are on the other side of the internet, and share with consideration",
+    "answer": "True (○)"
+   }
+  ],
+  "explain": "A: السوشيال ميديا مفيدة، بس خطر لو استُخدمت غلط، فمش 'أداة خطيرة وخلاص' (×). B: الجيوتاج ممكن يكشف بيتك (○). C: حتى في لوحة مجهولة مينفعش تكتب أي حاجة (×). D: افتكر إن في ناس حقيقية على الناحية التانية (○)."
+ },
+ {
+  "id": "1-2 T1",
+  "sec": "Lesson 1-2 · Try",
+  "kind": "match",
+  "stem": "Name each term.",
+  "choices": [
+   "Information ethics",
+   "Disinformation and rumors",
+   "Cybercrime",
+   "Identity theft",
+   "Internet addiction"
+  ],
+  "items": [
+   {
+    "label": "1",
+    "text": "Basic concepts and attitudes for acting appropriately in the information society",
+    "answer": "Information ethics"
+   },
+   {
+    "label": "2",
+    "text": "False information spread on purpose, or baseless rumors",
+    "answer": "Disinformation and rumors"
+   },
+   {
+    "label": "3",
+    "text": "Collective term for crimes that misuse computers and networks",
+    "answer": "Cybercrime"
+   }
+  ],
+  "explain": "1) Information ethics. 2) Disinformation and rumors = معلومات كدابة عن قصد أو إشاعات. 3) Cybercrime = جرائم استخدام الكمبيوتر والشبكات."
+ },
+ {
+  "id": "1-2 T2",
+  "sec": "Lesson 1-2 · Try",
+  "kind": "match",
+  "stem": "Fill in the blanks. Be careful with others' ([1]) and with images or videos in which others have ([2]). Photos taken with a phone can carry latitude and longitude, called a ([3]).",
+  "choices": [
+   "Copyright",
+   "Personal information",
+   "Industrial property rights",
+   "Geotag"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Others' ...",
+    "answer": "Personal information"
+   },
+   {
+    "label": "[2]",
+    "text": "Images and videos in which others have ...",
+    "answer": "Copyright"
+   },
+   {
+    "label": "[3]",
+    "text": "Latitude and longitude in phone photos",
+    "answer": "Geotag"
+   }
+  ],
+  "explain": "[1] خد بالك من Personal information (معلومات الناس الشخصية). [2] والصور والفيديوهات ليها Copyright (حقوق نشر). [3] إحداثيات الموقع في صور الموبايل اسمها Geotag."
+ },
+ {
+  "id": "1-2 T3",
+  "sec": "Lesson 1-2 · Try",
+  "kind": "mc",
+  "stem": "What is the general term for services where individuals connect with each other on the internet?",
+  "options": [
+   "Social engineering",
+   "Social marketing",
+   "Social networking service",
+   "Social network system"
+  ],
+  "answer": "C",
+  "letters": true,
+  "explain": "SNS = Social Networking Service (خدمة التواصل الاجتماعي).",
+  "answerIndex": 2
+ },
+ {
+  "id": "1-2 T4",
+  "sec": "Lesson 1-2 · Try",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "You can write freely on an anonymous board because nobody can know who wrote it",
+    "answer": "False (×)"
+   },
+   {
+    "label": "B",
+    "text": "Websites are legally required to always give accurate information",
+    "answer": "False (×)"
+   },
+   {
+    "label": "C",
+    "text": "Be careful with your own personal information and other people's",
+    "answer": "True (○)"
+   },
+   {
+    "label": "D",
+    "text": "For any content, a bulletin board is best because it reaches more people",
+    "answer": "False (×)"
+   }
+  ],
+  "explain": "A (×): كتابة مجهولة مش مبرر لأي كلام. B (×): مفيش قانون بيلزم المواقع إنها تكون دقيقة دايمًا. C (○): احمي معلوماتك ومعلومات غيرك. D (×): مش أي محتوى مناسب للوحة عامة."
+ },
+ {
+  "id": "1-2 T5",
+  "sec": "Lesson 1-2 · Try",
+  "kind": "mc",
+  "stem": "Which is appropriate smartphone etiquette?",
+  "options": [
+   "Using it while driving",
+   "Turning it off in cinemas or museums",
+   "Posting negative comments about others",
+   "Sending your photo to a stranger you met online"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "الإتيكيت الصح: تقفل الموبايل في السينما والمتاحف. الباقي ممنوع أو خطر.",
+  "answerIndex": 1
+ },
+ {
+  "id": "1-2 E1",
+  "sec": "Lesson 1-2 · Exercise",
+  "kind": "match",
+  "stem": "Name each term.",
+  "choices": [
+   "Internet addiction",
+   "Social media (SNS)",
+   "Geotag",
+   "Cybercrime",
+   "Identity theft"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Prioritizing the internet over studies, work and health, and being unable to control your use",
+    "answer": "Internet addiction"
+   },
+   {
+    "label": "[2]",
+    "text": "Services that help build relationships over the internet",
+    "answer": "Social media (SNS)"
+   },
+   {
+    "label": "[3]",
+    "text": "Location information added to photos and videos",
+    "answer": "Geotag"
+   }
+  ],
+  "explain": "[1] Internet addiction = إدمان الإنترنت. [2] Social media (SNS) = خدمات تبني علاقات على الإنترنت. [3] Geotag = معلومات الموقع في الصور والفيديو."
+ },
+ {
+  "id": "1-2 E2",
+  "sec": "Lesson 1-2 · Exercise",
+  "kind": "match",
+  "stem": "Fill in: ([1]) is the basic concepts and attitudes for the information society. Even if not prohibited by ([2]), you should avoid inappropriate behavior. Information on the internet is easily ([3]) and, once posted, tends ([4]).",
+  "choices": [
+   "Information etiquette",
+   "Information ethics",
+   "Spread",
+   "Online backlash",
+   "To disappear",
+   "Not to disappear",
+   "Laws",
+   "System"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "",
+    "answer": "Information ethics"
+   },
+   {
+    "label": "[2]",
+    "text": "",
+    "answer": "Laws"
+   },
+   {
+    "label": "[3]",
+    "text": "",
+    "answer": "Spread"
+   },
+   {
+    "label": "[4]",
+    "text": "",
+    "answer": "Not to disappear"
+   }
+  ],
+  "explain": "[1] Information ethics. [2] حتى لو القانون (Laws) مش مانع، تجنب السلوك الغلط. [3] المعلومة بتنتشر بسهولة (Spread). [4] وبعد النشر ميل إنها Not to disappear (مبتختفيش)."
+ },
+ {
+  "id": "1-2 E3",
+  "sec": "Lesson 1-2 · Exercise",
+  "kind": "tf",
+  "stem": "Is each behavior appropriate (○) or not (×)?",
+  "choices": [
+   "Appropriate (○)",
+   "Not appropriate (×)"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "Communicating appropriately on networks to avoid misunderstandings",
+    "answer": "Appropriate (○)"
+   },
+   {
+    "label": "B",
+    "text": "Writing freely on anonymous boards",
+    "answer": "Not appropriate (×)"
+   },
+   {
+    "label": "C",
+    "text": "Believing websites are legally required to always be accurate",
+    "answer": "Not appropriate (×)"
+   },
+   {
+    "label": "D",
+    "text": "A celebrity was at the mall, so I photographed and posted it. It is a public place, so it is OK",
+    "answer": "Not appropriate (×)"
+   }
+  ],
+  "explain": "A (○): تواصل بشكل مناسب عشان تتجنب سوء الفهم. B (×): الكتابة الحرة المجهولة غلط. C (×): مفيش إلزام قانوني بالدقة دايمًا. D (×): حتى لو مكان عام، مينفعش تصور وتنشر عن شخص من غير إذنه (الخصوصية)."
+ },
+ {
+  "id": "1-2 E4",
+  "sec": "Lesson 1-2 · Exercise",
+  "kind": "mc",
+  "stem": "Which statement is correct?",
+  "options": [
+   "Copy a commercial CD and post it without permission",
+   "Social media is only a dangerous tool",
+   "If you live offline you cannot be a victim of cybercrime",
+   "When sharing information, make sure you do not infringe on others' privacy"
+  ],
+  "answer": "D",
+  "letters": true,
+  "explain": "D صح: وانت بتنشر، متنتهكش خصوصية غيرك. نسخ أسطوانة ونشرها بدون إذن مخالف، والسوشيال ميديا مش خطر بس، والأوفلاين مش بيمنع الجرائم الإلكترونية.",
+  "answerIndex": 3
+ },
+ {
+  "id": "X1",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A school keeps a list of students' marks: 85, 90, 72. This list is:",
+  "options": [
+   "Knowledge",
+   "Data",
+   "Persistence",
+   "Media literacy"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "قائمة أرقام (85, 90, 72) خام من غير تحليل = Data.",
+  "answerIndex": 1
+ },
+ {
+  "id": "X2",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A teacher analyzes the marks and says the class average is 82. This is best called:",
+  "options": [
+   "Data",
+   "Information",
+   "Recording media",
+   "Geotag"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "المتوسط 82 نتيجة تحليل البيانات = Information.",
+  "answerIndex": 1
+ },
+ {
+  "id": "X3",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "Based on the averages of past years, the teacher plans extra lessons to raise the next result. This shows:",
+  "options": [
+   "Data",
+   "Knowledge",
+   "Rumor",
+   "Copyright"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "استخدام المتوسطات لتخطيط حصص إضافية = Knowledge (معلومات متحللة بنحل بيها مشكلة).",
+  "answerIndex": 1
+ },
+ {
+  "id": "X4",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A funny video is shared by thousands of people within one hour. Which characteristic is this?",
+  "options": [
+   "Persistence",
+   "Reproducibility",
+   "Propagation",
+   "Privacy"
+  ],
+  "answer": "C",
+  "letters": true,
+  "explain": "فيديو انتشر لآلاف في ساعة = Propagation (الانتشار).",
+  "answerIndex": 2
+ },
+ {
+  "id": "X5",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "You deleted an embarrassing post, but someone had already saved a screenshot. Which characteristic is this?",
+  "options": [
+   "Persistence",
+   "Propagation",
+   "Expression",
+   "Cross-checking"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "حتى بعد الحذف في حد حفظ سكرين شوت = Persistence (الاستمرارية).",
+  "answerIndex": 0
+ },
+ {
+  "id": "X6",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A student interviews 20 classmates and records their answers. This is:",
+  "options": [
+   "Secondary information",
+   "Primary information",
+   "Disinformation",
+   "Mass media"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "انت اللي عملت المقابلات وجمعت الإجابات بنفسك = Primary information.",
+  "answerIndex": 1
+ },
+ {
+  "id": "X7",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "Your friend tells you what he read in a newspaper. For you, this is:",
+  "options": [
+   "Primary information",
+   "Secondary information",
+   "Data only",
+   "A geotag"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "صاحبك نقل لك من الجريدة، يعني طرف تالت = Secondary information.",
+  "answerIndex": 1
+ },
+ {
+  "id": "X8",
+  "sec": "Extra practice",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Checking the same news in several different sources is called cross-checking",
+    "answer": "True (○)"
+   }
+  ],
+  "explain": "صح ○. مقارنة نفس الخبر من أكتر من مصدر = Cross-checking."
+ },
+ {
+  "id": "X9",
+  "sec": "Extra practice",
+  "kind": "match",
+  "stem": "Classify each item as Expression, Transmission or Recording media.",
+  "choices": [
+   "Expression media",
+   "Transmission media",
+   "Recording media"
+  ],
+  "items": [
+   {
+    "label": "a",
+    "text": "USB drive",
+    "answer": "Recording media"
+   },
+   {
+    "label": "b",
+    "text": "Radio",
+    "answer": "Transmission media"
+   },
+   {
+    "label": "c",
+    "text": "Photograph",
+    "answer": "Expression media"
+   },
+   {
+    "label": "d",
+    "text": "DVD",
+    "answer": "Recording media"
+   },
+   {
+    "label": "e",
+    "text": "Telephone",
+    "answer": "Transmission media"
+   }
+  ],
+  "explain": "فلاشة وDVD = Recording. راديو وتليفون = Transmission. صورة = Expression."
+ },
+ {
+  "id": "X10",
+  "sec": "Extra practice",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Information has a physical form, just like an object",
+    "answer": "False (×)"
+   }
+  ],
+  "explain": "غلط ×. المعلومة ملهاش شكل مادي (no form) عكس الأشياء."
+ },
+ {
+  "id": "X11",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A student posts a photo of her street with geotag on. What is the main risk?",
+  "options": [
+   "Copyright expires",
+   "Her home may be identified",
+   "The photo gets deleted",
+   "Battery drain"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "الجيوتاج بيحط إحداثيات الموقع في الصورة، فممكن حد يعرف بيتها فين.",
+  "answerIndex": 1
+ },
+ {
+  "id": "X12",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "A student writes insulting comments about a classmate from a fake account. This is an example of:",
+  "options": [
+   "Information ethics",
+   "Online bullying",
+   "Media literacy",
+   "Cross-checking"
+  ],
+  "answer": "B",
+  "letters": true,
+  "explain": "إهانة زميل من حساب وهمي = Online bullying (تنمر إلكتروني).",
+  "answerIndex": 1
+ },
+ {
+  "id": "X13",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "Someone pretends to be your bank and asks for your password. Which term fits?",
+  "options": [
+   "Identity theft",
+   "Internet addiction",
+   "Geotag",
+   "Primary information"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "حد بيمثل إنه البنك عشان ياخد الباسورد = Identity theft (انتحال شخصية).",
+  "answerIndex": 0
+ },
+ {
+  "id": "X14",
+  "sec": "Extra practice",
+  "kind": "tf",
+  "stem": "True (○) or False (×)?",
+  "choices": [
+   "True (○)",
+   "False (×)"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Information ethics only matters when a law forbids the behavior",
+    "answer": "False (×)"
+   }
+  ],
+  "explain": "غلط ×. Information ethics معناها تتصرف صح حتى لو مفيش قانون بيمنع."
+ },
+ {
+  "id": "X15",
+  "sec": "Extra practice",
+  "kind": "mc",
+  "stem": "The ability to interpret information from the media correctly is called:",
+  "options": [
+   "Media literacy",
+   "Cross-checking",
+   "Information ethics",
+   "Persistence"
+  ],
+  "answer": "A",
+  "letters": true,
+  "explain": "Media literacy (الوعي الإعلامي) = تفسير معلومات الميديا بشكل صحيح.",
+  "answerIndex": 0
+ },
+ {
+  "id": "X16",
+  "sec": "Extra practice",
+  "kind": "multi",
+  "stem": "Choose the THREE characteristics of information.",
+  "options": [
+   "Persistence",
+   "Reproducibility",
+   "Propagation",
+   "Privacy",
+   "Copyright",
+   "Geotag"
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "explain": "الخصائص التلاتة: Persistence (الاستمرارية)، Reproducibility (قابلية النسخ)، Propagation (الانتشار).",
+  "answerIdx": [
+   0,
+   1,
+   2
+  ]
+ }
+];
+
+</script>
+<script>
+const LET = 'ABCDEFGH';
+const total = QUESTIONS.length;
+const st = { ans: {}, idx: -1, done: false, confirm: false, marks: {}, grid: false, elapsed: 0, timer: null };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const qid = (q) => 'q-' + q.id.replace(/\s/g, '_');
+
+function partsOf(q) {
+  if (q.kind === 'mc') return [{ key: q.id, ok: (a) => a === q.answerIndex }];
+  if (q.kind === 'multi') return [{ key: q.id, ok: (a) => Array.isArray(a) && a.length === q.answerIdx.length && q.answerIdx.every((i) => a.includes(i)) }];
+  return q.items.map((it, i) => ({ key: q.id + '#' + i, ok: (a) => a === it.answer }));
+}
+const isCorrect = (q) => partsOf(q).every((p) => p.ok(st.ans[p.key]));
+const isAnswered = (q) => partsOf(q).every((p) => { const v = st.ans[p.key]; return Array.isArray(v) ? v.length > 0 : v !== undefined; });
+const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function typeLabel(q) {
+  if (q.kind === 'mc') return q.options.length === 2 && /true/i.test(q.options[0]) ? 'True / False' : 'Multiple choice';
+  if (q.kind === 'multi') return 'Choose all that apply';
+  if (q.kind === 'tf') return 'True / False';
+  return 'Matching';
+}
+
+function opt(tag, label, state, done, square, act) {
+  const mark = done && state === 'right' ? '✓' : done && state === 'wrong' ? '✗' : '';
+  return `<button type="button" class="qz-opt qz-${state}" data-act="${act}" aria-pressed="${state === 'picked'}"><span class="qz-tag ${square ? 'qz-sq' : ''}" aria-hidden="true">${esc(tag)}</span><span class="qz-otxt">${esc(label)}</span><span class="qz-radio" aria-hidden="true">${mark}</span></button>`;
+}
+
+function question(q, done) {
+  let correctText = '', body = '';
+  if (q.kind === 'mc') {
+    correctText = `${LET[q.answerIndex]}) ${q.options[q.answerIndex]}`;
+    body = '<div class="qz-opts">' + q.options.map((o, i) => {
+      const picked = st.ans[q.id] === i;
+      const state = done ? (i === q.answerIndex ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+      const tag = q.letters === false ? o.trim()[0] : LET[i];
+      return opt(tag, o, state, done, false, `mc:${i}`);
+    }).join('') + '</div>';
+  } else if (q.kind === 'multi') {
+    correctText = q.answerIdx.map((i) => `${LET[i]}) ${q.options[i]}`).join(', ');
+    const cur = st.ans[q.id] || [];
+    body = '<div class="qz-opts">' + q.options.map((o, i) => {
+      const picked = cur.includes(i), right = q.answerIdx.includes(i);
+      const state = done ? (right ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+      return opt(LET[i], o, state, done, true, `multi:${i}`);
+    }).join('') + '</div>';
+  } else {
+    correctText = q.items.map((it) => `${it.label ? it.label + ' ' : ''}${it.answer}`).join(' · ');
+    body = '<div class="qz-items">' + q.items.map((it, n) => {
+      const v = st.ans[q.id + '#' + n];
+      const chips = q.choices.map((c, ci) => {
+        const picked = v === c;
+        const state = done ? (c === it.answer ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+        return `<button type="button" class="qz-chip qz-${state}" data-act="item:${n}:${ci}" aria-pressed="${picked}">${esc(c)}</button>`;
+      }).join('');
+      return `<div class="qz-item"><div class="qz-itxt">${it.label ? `<b class="qz-ilb">${esc(it.label)}</b>` : ''}<span>${esc(it.text || '(see the sentence above)')}</span></div><div class="qz-chips">${chips}</div>${done && v !== it.answer ? `<div class="qz-fix">Correct: ${esc(it.answer)}</div>` : ''}</div>`;
+    }).join('') + '</div>';
+  }
+  const ok = done && isCorrect(q);
+  return `<div class="qz-qcard" id="${qid(q)}"><div class="qz-qlabelrow"><span class="qz-qlabel">${typeLabel(q)}</span><span class="qz-qid">${esc(q.id)}</span></div><div class="qz-stem">${esc(q.stem)}</div>${body}${done ? `<div class="qz-expl"><div class="${ok ? 'qz-res qz-resok' : 'qz-res qz-resbad'}">${ok ? '✓ Correct / إجابتك صح' : '✗ Wrong / إجابتك غلط'}</div><div class="qz-ans"><b>Correct answer:</b> ${esc(correctText)}</div><div class="qz-ar" dir="rtl" lang="ar">${esc(q.explain)}</div></div>` : ''}</div>`;
+}
+
+const brand = `<div class="qz-brand"><div class="qz-logo" aria-hidden="true">💻</div><div><div class="qz-bname">Chapter 1 Self-Test</div><div class="qz-bsub">ICT Secondary 1 · What is Information?</div></div></div>`;
+
+function setAns(k, v) { st.ans[k] = v; }
+function reset() { st.ans = {}; st.done = false; st.idx = -1; st.confirm = false; st.marks = {}; st.elapsed = 0; st.grid = false; stopTimer(); render(); window.scrollTo(0, 0); }
+function startTimer() { stopTimer(); st.timer = setInterval(() => { st.elapsed++; const t = document.getElementById('timer'); if (t) t.textContent = fmt(st.elapsed); }, 1000); }
+function stopTimer() { if (st.timer) clearInterval(st.timer); st.timer = null; }
+
+function render() {
+  const app = document.getElementById('app');
+  let h = '';
+  if (st.done) {
+    const wrong = QUESTIONS.filter((q) => !isCorrect(q));
+    const score = total - wrong.length, pct = Math.round(score / total * 100);
+    h = `<div class="qz-app">${brand}<div class="qz-hero"><div class="qz-hemoji">${score === total ? '🏆' : pct >= 85 ? '🌟' : pct >= 50 ? '👍' : '📚'}</div><div class="qz-hscore">${score} / ${total}</div><div class="qz-track qz-trackhero"><span style="width:${pct}%"></span></div><div class="qz-hmsg">${score === total ? 'Perfect! You are ready for the exam. / ممتاز!' : pct >= 85 ? 'Very good, almost there. / كويس جدًا.' : 'Review the questions below, then try again. / راجع الأسئلة الغلط وحاول تاني.'}</div><div class="qz-htime">Finished in ${fmt(st.elapsed)} / خلصت في ${fmt(st.elapsed)}</div></div>`;
+    if (wrong.length) h += `<div class="qz-wl"><b>Questions to review / راجع الأسئلة دي</b><div class="qz-links">${wrong.map((q) => `<button type="button" class="qz-jump" data-act="go:${esc(q.id)}">${esc(q.id)}</button>`).join('')}</div></div>`;
+    h += `<div class="qz-sechd">All answers / كل الإجابات</div>` + QUESTIONS.map((q) => `<div><div class="qz-secname">${esc(q.sec)}</div>${question(q, true)}</div>`).join('');
+    h += `<div class="qz-foot">${st.confirm ? '<button type="button" class="qz-next qz-wide" data-act="reset">Yes, start over / ابدأ من الأول</button>' : '<button type="button" class="qz-prev qz-wide" data-act="confirm">Try again / حاول تاني</button>'}</div></div>`;
+  } else if (st.idx < 0) {
+    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 1</span><span class="qz-qcount">${total} questions</span></div><p class="qz-how">One question at a time, numbered like your study PDF. Answer and press Next. At the end press "I'm done" to see your score, the correct answers and an Arabic explanation for every question.</p><p class="qz-how qz-arhow" dir="rtl" lang="ar">كل سؤال بيظهر لوحده وبنفس رقمه في ملف المذاكرة. جاوب وادوس Next، وفي الآخر ادوس "خلصت" وهتشوف درجتك والإجابة الصح وشرحها بالعربي لكل سؤال.</p><button type="button" class="qz-next qz-wide" data-act="start">Start / ابدأ</button></div></div>`;
+  } else {
+    const q = QUESTIONS[st.idx], last = st.idx === total - 1, ok = isAnswered(q), marked = !!st.marks[q.id];
+    const cnt = QUESTIONS.filter(isAnswered).length;
+    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 1</span><span class="qz-qcount">Question ${st.idx + 1} of ${total}</span></div><div class="qz-toolsrow"><span class="qz-timer"><span aria-hidden="true">🕐</span> <span id="timer">${fmt(st.elapsed)}</span></span><button type="button" class="qz-iconbtn" data-act="grid" aria-label="All questions"><span aria-hidden="true">▦</span></button><button type="button" class="qz-iconbtn ${marked ? 'qz-marked' : ''}" data-act="mark" aria-pressed="${marked}" aria-label="Bookmark this question"><span aria-hidden="true">🔖</span></button></div></div><div class="qz-track"><span style="width:${cnt / total * 100}%"></span></div>${question(q, false)}<div class="qz-navrow"><button type="button" class="qz-prev" ${st.idx === 0 ? 'disabled' : ''} data-act="prev">‹ Previous</button>${last ? `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="finish">I'm done ✔ خلصت</button>` : `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="next">Next ›</button>`}</div>${ok ? '' : '<div class="qz-hint">Answer to continue / جاوب عشان تكمل</div>'}`;
+    if (st.grid) h += `<div class="qz-overlay" data-act="closegrid"><div class="qz-sheet" data-act="stop"><div class="qz-sheethead"><b>Jump to a question</b><button type="button" class="qz-iconbtn" data-act="closegrid" aria-label="Close">✕</button></div><div class="qz-legend"><span><i class="qz-lg qz-lgdone"></i> Answered</span><span><i class="qz-lg qz-lgmark"></i> Bookmarked</span><span><i class="qz-lg qz-lgcur"></i> Current</span></div><div class="qz-grid">${QUESTIONS.map((x, i) => `<button type="button" class="qz-gcell ${i === st.idx ? 'qz-gcur' : ''} ${isAnswered(x) ? 'qz-gdone' : ''} ${st.marks[x.id] ? 'qz-gmark' : ''}" data-act="jump:${i}">${i + 1}</button>`).join('')}</div></div></div>`;
+    h += '</div>';
+  }
+  app.innerHTML = h;
+}
+
+document.getElementById('app').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const [a, x, y] = el.dataset.act.split(':');
+  const q = QUESTIONS[st.idx];
+  const top = () => window.scrollTo(0, 0);
+  if (a === 'stop') return;
+  if (a === 'start') { st.idx = 0; startTimer(); render(); top(); }
+  else if (a === 'mc') { setAns(q.id, +x); render(); }
+  else if (a === 'multi') { const cur = st.ans[q.id] || [], i = +x; setAns(q.id, cur.includes(i) ? cur.filter((v) => v !== i) : [...cur, i]); render(); }
+  else if (a === 'item') { setAns(q.id + '#' + x, q.choices[+y]); render(); }
+  else if (a === 'next') { st.idx++; render(); top(); }
+  else if (a === 'prev') { st.idx--; render(); top(); }
+  else if (a === 'finish') { st.done = true; stopTimer(); render(); top(); }
+  else if (a === 'grid') { st.grid = true; render(); }
+  else if (a === 'closegrid') { st.grid = false; render(); }
+  else if (a === 'jump') { st.idx = +x; st.grid = false; render(); top(); }
+  else if (a === 'mark') { st.marks[q.id] = !st.marks[q.id]; render(); }
+  else if (a === 'confirm') { st.confirm = true; render(); }
+  else if (a === 'reset') reset();
+  else if (a === 'go') { const t = QUESTIONS.find((z) => z.id === x); document.getElementById(qid(t))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+render();
+
+</script>
+</body>
+</html>
