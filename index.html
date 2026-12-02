@@ -110,6 +110,9 @@ button{font-family:inherit}
 .qz-how { font-size: 14.5px; line-height: 1.8; color: #b7c3d8; margin: 10px 0; }
 .qz-arhow { color: #9db4d8; }
 .qz-foot { margin-top: 18px; }
+.qz-gradenow { width: 100%; margin-top: 14px; min-height: 50px; border-radius: 14px; border: 1.5px solid #6b4d16; background: #3a2a10; color: #fbbf24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.qz-unans { background: #3a2a10; border: 1.5px solid #6b4d16; color: #fbbf24; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-weight: 600; line-height: 1.6; }
+.qz-gbtns { display: flex; gap: 10px; margin-top: 14px; }
 
 @media (min-width: 768px) {
     .qz-app { padding: 24px 26px 28px; }
@@ -1181,7 +1184,7 @@ const QUESTIONS =
 <script>
 const LET = 'ABCDEFGH';
 const total = QUESTIONS.length;
-const st = { ans: {}, idx: -1, done: false, confirm: false, marks: {}, grid: false, elapsed: 0, timer: null };
+const st = { ans: {}, idx: -1, done: false, confirm: false, marks: {}, grid: false, elapsed: 0, timer: null, gconf: false };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const qid = (q) => 'q-' + q.id.replace(/\s/g, '_');
 
@@ -1242,7 +1245,7 @@ function question(q, done) {
 const brand = `<div class="qz-brand"><div class="qz-logo" aria-hidden="true">💻</div><div><div class="qz-bname">Chapter 1 Self-Test</div><div class="qz-bsub">ICT Secondary 1 · What is Information?</div></div></div>`;
 
 function setAns(k, v) { st.ans[k] = v; }
-function reset() { st.ans = {}; st.done = false; st.idx = -1; st.confirm = false; st.marks = {}; st.elapsed = 0; st.grid = false; stopTimer(); render(); window.scrollTo(0, 0); }
+function reset() { st.ans = {}; st.done = false; st.idx = -1; st.confirm = false; st.gconf = false; st.marks = {}; st.elapsed = 0; st.grid = false; stopTimer(); render(); window.scrollTo(0, 0); }
 function startTimer() { stopTimer(); st.timer = setInterval(() => { st.elapsed++; const t = document.getElementById('timer'); if (t) t.textContent = fmt(st.elapsed); }, 1000); }
 function stopTimer() { if (st.timer) clearInterval(st.timer); st.timer = null; }
 
@@ -1253,6 +1256,8 @@ function render() {
     const wrong = QUESTIONS.filter((q) => !isCorrect(q));
     const score = total - wrong.length, pct = Math.round(score / total * 100);
     h = `<div class="qz-app">${brand}<div class="qz-hero"><div class="qz-hemoji">${score === total ? '🏆' : pct >= 85 ? '🌟' : pct >= 50 ? '👍' : '📚'}</div><div class="qz-hscore">${score} / ${total}</div><div class="qz-track qz-trackhero"><span style="width:${pct}%"></span></div><div class="qz-hmsg">${score === total ? 'Perfect! You are ready for the exam. / ممتاز!' : pct >= 85 ? 'Very good, almost there. / كويس جدًا.' : 'Review the questions below, then try again. / راجع الأسئلة الغلط وحاول تاني.'}</div><div class="qz-htime">Finished in ${fmt(st.elapsed)} / خلصت في ${fmt(st.elapsed)}</div></div>`;
+    const unans = QUESTIONS.filter((q) => !isAnswered(q)).length;
+    if (unans) h += `<div class="qz-unans">${unans} question${unans > 1 ? 's' : ''} not answered (counted as wrong) / ${unans} سؤال لم تتم الإجابة عنه (محسوب غلط)</div>`;
     if (wrong.length) h += `<div class="qz-wl"><b>Questions to review / راجع الأسئلة دي</b><div class="qz-links">${wrong.map((q) => `<button type="button" class="qz-jump" data-act="go:${esc(q.id)}">${esc(q.id)}</button>`).join('')}</div></div>`;
     h += `<div class="qz-sechd">All answers / كل الإجابات</div>` + QUESTIONS.map((q) => `<div><div class="qz-secname">${esc(q.sec)}</div>${question(q, true)}</div>`).join('');
     h += `<div class="qz-foot">${st.confirm ? '<button type="button" class="qz-next qz-wide" data-act="reset">Yes, start over / ابدأ من الأول</button>' : '<button type="button" class="qz-prev qz-wide" data-act="confirm">Try again / حاول تاني</button>'}</div></div>`;
@@ -1261,7 +1266,8 @@ function render() {
   } else {
     const q = QUESTIONS[st.idx], last = st.idx === total - 1, ok = isAnswered(q), marked = !!st.marks[q.id];
     const cnt = QUESTIONS.filter(isAnswered).length;
-    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 1</span><span class="qz-qcount">Question ${st.idx + 1} of ${total}</span></div><div class="qz-toolsrow"><span class="qz-timer"><span aria-hidden="true">🕐</span> <span id="timer">${fmt(st.elapsed)}</span></span><button type="button" class="qz-iconbtn" data-act="grid" aria-label="All questions"><span aria-hidden="true">▦</span></button><button type="button" class="qz-iconbtn ${marked ? 'qz-marked' : ''}" data-act="mark" aria-pressed="${marked}" aria-label="Bookmark this question"><span aria-hidden="true">🔖</span></button></div></div><div class="qz-track"><span style="width:${cnt / total * 100}%"></span></div>${question(q, false)}<div class="qz-navrow"><button type="button" class="qz-prev" ${st.idx === 0 ? 'disabled' : ''} data-act="prev">‹ Previous</button>${last ? `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="finish">I'm done ✔ خلصت</button>` : `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="next">Next ›</button>`}</div>${ok ? '' : '<div class="qz-hint">Answer to continue / جاوب عشان تكمل</div>'}`;
+    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 1</span><span class="qz-qcount">Question ${st.idx + 1} of ${total}</span></div><div class="qz-toolsrow"><span class="qz-timer"><span aria-hidden="true">🕐</span> <span id="timer">${fmt(st.elapsed)}</span></span><button type="button" class="qz-iconbtn" data-act="grid" aria-label="All questions"><span aria-hidden="true">▦</span></button><button type="button" class="qz-iconbtn ${marked ? 'qz-marked' : ''}" data-act="mark" aria-pressed="${marked}" aria-label="Bookmark this question"><span aria-hidden="true">🔖</span></button></div></div><div class="qz-track"><span style="width:${cnt / total * 100}%"></span></div>${question(q, false)}<div class="qz-navrow"><button type="button" class="qz-prev" ${st.idx === 0 ? 'disabled' : ''} data-act="prev">‹ Previous</button>${last ? `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="finish">I'm done ✔ خلصت</button>` : `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="next">Next ›</button>`}</div>${ok ? '' : '<div class="qz-hint">Answer to continue / جاوب عشان تكمل</div>'}<button type="button" class="qz-gradenow" data-act="gradenow">Stop and grade me now ⏹ كفاية كده، صحّحلي دلوقتي</button>`;
+    if (st.gconf) { const un = total - cnt; h += `<div class="qz-overlay" data-act="gcancel"><div class="qz-sheet" data-act="stop"><div class="qz-sheethead"><b>Grade now? / تصحيح دلوقتي؟</b></div><div class="qz-how">You answered ${cnt} of ${total}. ${un} unanswered will count as wrong.<br><span class="qz-arhow">جاوبت ${cnt} من ${total}. الأسئلة اللي فاضلة (${un}) هتتحسب غلط.</span></div><div class="qz-gbtns"><button type="button" class="qz-prev" data-act="gcancel">Keep going / كمّل</button><button type="button" class="qz-next" data-act="finish">Yes, grade me / أيوه صحّح</button></div></div></div>`; }
     if (st.grid) h += `<div class="qz-overlay" data-act="closegrid"><div class="qz-sheet" data-act="stop"><div class="qz-sheethead"><b>Jump to a question</b><button type="button" class="qz-iconbtn" data-act="closegrid" aria-label="Close">✕</button></div><div class="qz-legend"><span><i class="qz-lg qz-lgdone"></i> Answered</span><span><i class="qz-lg qz-lgmark"></i> Bookmarked</span><span><i class="qz-lg qz-lgcur"></i> Current</span></div><div class="qz-grid">${QUESTIONS.map((x, i) => `<button type="button" class="qz-gcell ${i === st.idx ? 'qz-gcur' : ''} ${isAnswered(x) ? 'qz-gdone' : ''} ${st.marks[x.id] ? 'qz-gmark' : ''}" data-act="jump:${i}">${i + 1}</button>`).join('')}</div></div></div>`;
     h += '</div>';
   }
@@ -1281,7 +1287,9 @@ document.getElementById('app').addEventListener('click', (e) => {
   else if (a === 'item') { setAns(q.id + '#' + x, q.choices[+y]); render(); }
   else if (a === 'next') { st.idx++; render(); top(); }
   else if (a === 'prev') { st.idx--; render(); top(); }
-  else if (a === 'finish') { st.done = true; stopTimer(); render(); top(); }
+  else if (a === 'gradenow') { st.gconf = true; render(); }
+  else if (a === 'gcancel') { st.gconf = false; render(); }
+  else if (a === 'finish') { st.gconf = false; st.done = true; stopTimer(); render(); top(); }
   else if (a === 'grid') { st.grid = true; render(); }
   else if (a === 'closegrid') { st.grid = false; render(); }
   else if (a === 'jump') { st.idx = +x; st.grid = false; render(); top(); }
@@ -1295,3 +1303,4 @@ render();
 </script>
 </body>
 </html>
+
